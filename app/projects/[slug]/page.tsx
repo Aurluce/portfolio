@@ -12,8 +12,9 @@ export async function generateStaticParams() {
 }
 
 // Métadonnées dynamiques
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const project = projects.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
   
   if (!project) {
     return {
@@ -27,8 +28,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = projects.find((p) => p.slug === params.slug);
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     notFound();
@@ -57,14 +59,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         {/* Image de couverture */}
         <div className="relative w-full h-48 sm:h-64 md:h-80 lg:h-96 rounded-2xl overflow-hidden border border-gray-800 my-6 sm:my-8 bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
           <span className="text-6xl sm:text-7xl md:text-8xl opacity-30">🚀</span>
-          {/* Si vous avez une vraie image, décommentez ceci :
+          Si vous avez une vraie image, décommentez ceci :
           <Image
             src={project.coverImage}
             fill
             alt={project.title}
             className="object-cover"
           />
-          */}
+         
         </div>
 
         {/* Description */}

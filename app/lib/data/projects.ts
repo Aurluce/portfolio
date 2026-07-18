@@ -36,7 +36,7 @@ export const projects: Project[] = [
 
 
     coverImage:
-      "/images/projects/cybershield-ai/cover.jpg",
+      "/images/projects/cybershield.png",
 
 
     technologies: [
@@ -105,7 +105,7 @@ export const projects: Project[] = [
 
 
     coverImage:
-      "/images/projects/hiremind-ai/cover.jpg",
+      "/images/projects/hiremind.png",
 
 
     technologies:[
@@ -243,7 +243,7 @@ export const projects: Project[] = [
 
 
     coverImage:
-      "/images/projects/kreatipay/cover.jpg",
+      "/images/projects/kreatipay.png",
 
 
     technologies:[
