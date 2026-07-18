@@ -1,0 +1,534 @@
+'use client';
+
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, Link, Sparkles } from 'lucide-react';
+
+import { AnimatedBackground } from './AnimatedBackground';
+import { CursorLight } from './CursorLight';
+import { Button } from '@/app/components/ui/button';
+
+export const Hero = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      y: 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.7,
+        ease: [0.25, 0.1, 0.25, 1],
+      },
+    },
+  };
+
+  const competences = [
+    'Intelligence Artificielle',
+    'Développement Full Stack',
+    'Cybersécurité',
+    'Cloud & DevOps',
+  ];
+
+  const statistiques = [
+    { valeur: '15+', label: 'Projets' },
+    { valeur: '10+', label: 'Technologies' },
+    { valeur: '3+', label: 'Projets IA' },
+  ];
+
+  return (
+    <section className="
+      relative
+      min-h-screen
+      flex
+      items-center
+      overflow-hidden
+      px-4
+      sm:px-6
+      pt-20
+      sm:pt-24
+      lg:pt-0
+    ">
+      <AnimatedBackground />
+      <CursorLight />
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="
+          max-w-7xl
+          mx-auto
+          w-full
+          grid
+          grid-cols-1
+          lg:grid-cols-2
+          gap-8
+          md:gap-12
+          lg:gap-16
+          items-center
+        "
+      >
+        {/* CONTENU GAUCHE */}
+        <div className="
+          space-y-6
+          sm:space-y-8
+          text-center
+          lg:text-left
+          order-2
+          lg:order-1
+        ">
+          {/* Badge */}
+          {/* <motion.div
+            variants={itemVariants}
+            className="
+              inline-flex
+              items-center
+              gap-2
+              px-3
+              sm:px-4
+              py-1.5
+              sm:py-2
+              rounded-full
+              border
+              border-blue-500/30
+              bg-blue-500/10
+              text-blue-400
+              text-xs
+              sm:text-sm
+              mx-auto
+              lg:mx-0
+            "
+          >
+            <Sparkles size={14} className="sm:w-4 sm:h-4" />
+            Disponible pour des opportunités
+          </motion.div> */}
+
+          {/* Nom */}
+          <motion.div variants={itemVariants}>
+            <p className="
+              text-sm
+              sm:text-base
+              md:text-xl
+              text-gray-400
+              tracking-[0.3em]
+              sm:tracking-[0.4em]
+            ">
+              FEUDJIO
+            </p>
+
+            <h1 className="
+              mt-2
+              sm:mt-3
+              text-4xl
+              sm:text-5xl
+              md:text-6xl
+              lg:text-7xl
+              font-bold
+              bg-gradient-to-r
+              from-white
+              via-blue-300
+              to-purple-400
+              text-transparent
+              bg-clip-text
+              leading-tight
+            ">
+              Aurluce
+              <br className="hidden sm:block" />
+              Feudjio
+            </h1>
+          </motion.div>
+
+          {/* Rôle */}
+          <motion.div variants={itemVariants}>
+            <h2 className="
+              text-xl
+              sm:text-2xl
+              md:text-3xl
+              font-semibold
+              text-gray-200
+            ">
+              Ingénieur Logiciel
+              <span className="text-blue-500">
+                {' '}
+              </span>
+            </h2>
+
+            <p className="
+              mt-3
+              sm:mt-4
+              text-sm
+              sm:text-base
+              text-gray-400
+              max-w-xl
+              leading-relaxed
+              mx-auto
+              lg:mx-0
+            ">
+              Je conçois des solutions numériques intelligentes combinant
+              ingénierie logicielle, intelligence artificielle et
+              cybersécurité pour résoudre des problèmes complexes du monde réel.
+            </p>
+          </motion.div>
+
+          {/* Compétences */}
+          <motion.div
+            variants={itemVariants}
+            className="
+              flex
+              flex-wrap
+              gap-2
+              sm:gap-3
+              justify-center
+              lg:justify-start
+            "
+          >
+            {competences.map((competence) => (
+              <span
+                key={competence}
+                className="
+                  px-3
+                  sm:px-4
+                  py-1.5
+                  sm:py-2
+                  rounded-full
+                  text-[10px]
+                  sm:text-sm
+                  border
+                  border-gray-700
+                  bg-white/5
+                  backdrop-blur
+                  text-gray-300
+                  hover:border-blue-500
+                  hover:bg-blue-500/10
+                  transition-all
+                  duration-300
+                  cursor-default
+                "
+              >
+                {competence}
+              </span>
+            ))}
+          </motion.div>
+
+        {/* Boutons */}
+          <motion.div
+            variants={itemVariants}
+            className="
+              flex
+              flex-wrap
+              gap-3
+              sm:gap-4
+              justify-center
+              lg:justify-start
+            "
+          >
+            {/* Bouton Voir les projets - avec Link */}
+            <Link href="/projects">
+              <Button
+                variant="glow"
+                className="
+                  flex
+                  items-center
+                  gap-2
+                  px-5
+                  sm:px-6
+                  py-2.5
+                  sm:py-3
+                  text-sm
+                  sm:text-base
+                  cursor-pointer
+                "
+              >
+                Voir les projets
+                <ArrowRight size={16} className="sm:w-[18px] sm:h-[18px]" />
+              </Button>
+            </Link>
+
+            {/* Bouton CV - avec téléchargement */}
+            <a
+              href="/CV Aurluce Feudjio.pdf"
+              download
+              className="inline-flex"
+            >
+              <Button
+                variant="dark"
+                className="
+                  flex
+                  items-center
+                  gap-2
+                  px-5
+                  sm:px-6
+                  py-2.5
+                  sm:py-3
+                  text-sm
+                  sm:text-base
+                  cursor-pointer
+                "
+              >
+                télécharger le CV
+                <Download size={16} className="sm:w-[18px] sm:h-[18px]" />
+              </Button>
+            </a>
+          </motion.div>
+
+          {/* Statistiques */}
+          <motion.div
+            variants={itemVariants}
+            className="
+              flex
+              gap-8
+              sm:gap-10
+              justify-center
+              lg:justify-start
+              pt-4
+              sm:pt-5
+            "
+          >
+            {statistiques.map((stat) => (
+              <div key={stat.label}>
+                <p className="
+                  text-2xl
+                  sm:text-3xl
+                  font-bold
+                  text-white
+                ">
+                  {stat.valeur}
+                </p>
+                <span className="
+                  text-gray-500
+                  text-[10px]
+                  sm:text-sm
+                ">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* IMAGE */}
+        <motion.div
+          variants={itemVariants}
+          className="
+            order-1
+            lg:order-2
+            flex
+            justify-center
+            mt-4
+            sm:mt-0
+          "
+        >
+          <div className="relative">
+            {/* Lueur */}
+            <div className="
+              absolute
+              inset-0
+              rounded-full
+              bg-blue-500/20
+              blur-3xl
+              animate-pulse
+            "/>
+
+            {/* Carte flottante - Haut */}
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="
+                absolute
+                -top-4
+                -left-6
+                sm:-top-6
+                sm:-left-10
+                bg-black/70
+                backdrop-blur-sm
+                border
+                border-gray-700
+                px-3
+                sm:px-4
+                py-1.5
+                sm:py-2
+                rounded-xl
+                text-[10px]
+                sm:text-sm
+                text-gray-200
+                whitespace-nowrap
+                shadow-lg
+                z-10
+              "
+            >
+              🤖 Ingénieur IA
+            </motion.div>
+
+            {/* Carte flottante - Bas */}
+            {/* <motion.div
+              animate={{ y: [0, 12, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="
+                absolute
+                bottom-6
+                -right-6
+                sm:bottom-10
+                sm:-right-10
+                bg-black/70
+                backdrop-blur-sm
+                border
+                border-gray-700
+                px-3
+                sm:px-4
+                py-1.5
+                sm:py-2
+                rounded-xl
+                text-[10px]
+                sm:text-sm
+                text-gray-200
+                whitespace-nowrap
+                shadow-lg
+                z-10
+              "
+            >
+              🔐 Cybersécurité
+            </motion.div> */}
+
+            {/* Carte disponibilité */}
+            <motion.div
+              className="
+                absolute
+                -bottom-2
+                -right-2
+                sm:-bottom-3
+                sm:-right-3
+                md:-bottom-4
+                md:-right-4
+                bg-gray-900/90
+                backdrop-blur-sm
+                border
+                border-gray-700
+                rounded-lg
+                sm:rounded-xl
+                px-2
+                py-1.5
+                sm:px-3
+                sm:py-2
+                md:px-4
+                md:py-2.5
+                z-10
+              "
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full animate-pulse" />
+                <span className="text-[10px] sm:text-xs text-gray-300">Disponible</span>
+              </div>
+            </motion.div>
+
+           <div className="
+  relative
+  w-56 h-56
+  sm:w-64 sm:h-64
+  md:w-80 md:h-80
+  lg:w-96 lg:h-96
+  rounded-full
+  overflow-hidden
+  border-2
+  border-blue-500/40
+  shadow-2xl
+  shadow-blue-500/20
+">
+  <Image
+    src="/images/profil.jpg"
+    fill
+    priority
+    sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
+    alt="Archile Feudjio - Ingénieur Logiciel"
+    className="
+      object-cover
+      transition-transform
+      duration-700
+      hover:scale-110
+    "
+    style={{
+      objectPosition: '50% 5%', // Centre horizontal, 25% depuis le haut
+    }}
+  />
+  {/* Superposition pour effet de profondeur */}
+  <div className="
+    absolute
+    inset-0
+    bg-gradient-to-tr
+    from-blue-500/10
+    via-transparent
+    to-transparent
+    pointer-events-none
+    rounded-full
+  "/>
+</div>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Indicateur de défilement - caché sur mobile */}
+      <motion.div
+        className="
+          absolute
+          bottom-4
+          sm:bottom-6
+          md:bottom-8
+          left-1/2
+          -translate-x-1/2
+          hidden
+          sm:block
+        "
+        animate={{ y: [0, 10, 0] }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      >
+        <div className="
+          w-5
+          h-8
+          sm:w-6
+          sm:h-10
+          border-2
+          border-gray-700
+          rounded-full
+          flex
+          justify-center
+        ">
+          <div className="
+            w-1
+            h-2
+            sm:h-3
+            bg-blue-500
+            rounded-full
+            mt-2
+            animate-bounce
+          "/>
+        </div>
+      </motion.div>
+    </section>
+  );
+};
