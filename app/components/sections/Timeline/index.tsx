@@ -36,7 +36,7 @@ const getColorByType = (type: string) => {
 
 export const Timeline = () => {
   return (
-    <section className="py-20 px-6 bg-gray-900/20">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 bg-gray-900/20">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <ScrollReveal>
@@ -71,7 +71,7 @@ export const Timeline = () => {
 
                     {/* Contenu de l'événement */}
                     <div className={`ml-20 md:ml-0 md:w-[calc(50%-2.5rem)] ${isLeft ? 'md:pr-8' : 'md:ml-auto md:pl-8'}`}>
-                      <div className="bg-gray-900/50 border border-gray-800 rounded-lg p-6 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
+                      <div className="bg-gray-900/50 border border-gray-800 rounded-lg p-4 sm:p-5 md:p-6 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
                         {/* Année */}
                         <div className="inline-block px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold mb-3">
                           {event.year}

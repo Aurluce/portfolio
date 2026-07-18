@@ -5,15 +5,15 @@ import { ScrollReveal } from '@/app/components/animations/ScrollReveal';
 import { Card, CardContent } from '@/app/components/ui/card';
 
 const stats = [
-  { value: '3+', label: 'Experiences' },
-  { value: '10+', label: 'Projects' },
-  { value: '10+', label: 'Technologies' },
-  { value: '100%', label: 'Learning' },
+  { value: '3+', label: "Années d'expérience" },
+  { value: '15+', label: 'Projets réalisés' },
+  { value: '10+', label: 'Technologies maîtrisées' },
+  { value: '100%', label: 'Engagement qualité' },
 ];
 
 export const About = () => {
   return (
-    <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-900/30">
+    <section id="about" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-900/30">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           <div className="space-y-4 sm:space-y-6 text-center lg:text-left">
@@ -24,15 +24,17 @@ export const About = () => {
             <ScrollReveal delay={0.1}>
               <div className="space-y-3 sm:space-y-4 text-gray-300 leading-relaxed">
                 <p className="text-base sm:text-lg font-semibold text-white">
-                  Développeur Full Stack passionné par la création de logiciels modernes.
+                  Ingénieur logiciel , je transforme des défis
+                  complexes en solutions technologiques élégantes et performantes.
                 </p>
                 <p className="text-sm sm:text-base">
-                  Je conçois des plateformes web, des solutions IA et des applications
-                  évolutives avec une approche orientée produit.
+                  Avec une expertise en développement full stack et une passion pour l'innovation,
+                  je conçois des applications web, des systèmes intelligents et des architectures
+                  cloud qui répondent aux besoins réels des entreprises.
                 </p>
                 <p className="text-sm sm:text-base">
-                  Mon objectif est de construire des technologies qui ont un impact
-                  concret en Afrique et à l'international.
+                  Mon approche allie rigueur technique, créativité et vision stratégique pour
+                  livrer des produits qui génèrent un impact mesurable.
                 </p>
               </div>
             </ScrollReveal>

@@ -56,8 +56,8 @@ export const Hero = () => {
       overflow-hidden
       px-4
       sm:px-6
-      pt-20
-      sm:pt-24
+      pt-16
+      sm:pt-20
       lg:pt-0
     ">
       <AnimatedBackground />
@@ -159,10 +159,8 @@ export const Hero = () => {
               font-semibold
               text-gray-200
             ">
-              Ingénieur Logiciel
-              <span className="text-blue-500">
-                {' '}
-              </span>
+              Ingénieur Logiciel 
+              <span className="text-blue-500"> Full-Stack </span>
             </h2>
 
             <p className="
@@ -176,9 +174,9 @@ export const Hero = () => {
               mx-auto
               lg:mx-0
             ">
-              Je conçois des solutions numériques intelligentes combinant
-              ingénierie logicielle, intelligence artificielle et
-              cybersécurité pour résoudre des problèmes complexes du monde réel.
+              Je conçois et développe des solutions technologiques innovantes qui transforment
+              des idées complexes en produits performants. Spécialisé en intelligence artificielle,
+              cybersécurité et architectures cloud modernes.
             </p>
           </motion.div>
 
@@ -194,9 +192,12 @@ export const Hero = () => {
               lg:justify-start
             "
           >
-            {competences.map((competence) => (
-              <span
+            {competences.map((competence, index) => (
+              <motion.span
                 key={competence}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.8 + index * 0.1 }}
                 className="
                   px-3
                   sm:px-4
@@ -212,13 +213,14 @@ export const Hero = () => {
                   text-gray-300
                   hover:border-blue-500
                   hover:bg-blue-500/10
+                  hover:text-white
                   transition-all
                   duration-300
                   cursor-default
                 "
               >
                 {competence}
-              </span>
+              </motion.span>
             ))}
           </motion.div>
 
@@ -296,8 +298,14 @@ export const Hero = () => {
               sm:pt-5
             "
           >
-            {statistiques.map((stat) => (
-              <div key={stat.label}>
+            {statistiques.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2 + index * 0.1 }}
+                className="text-center lg:text-left"
+              >
                 <p className="
                   text-2xl
                   sm:text-3xl
@@ -313,7 +321,7 @@ export const Hero = () => {
                 ">
                   {stat.label}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
@@ -326,11 +334,11 @@ export const Hero = () => {
             lg:order-2
             flex
             justify-center
-            mt-4
+            mt-6
             sm:mt-0
           "
         >
-          <div className="relative">
+          <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg">
             {/* Lueur */}
             <div className="
               absolute
@@ -444,16 +452,18 @@ export const Hero = () => {
 
            <div className="
   relative
-  w-56 h-56
-  sm:w-64 sm:h-64
-  md:w-80 md:h-80
-  lg:w-96 lg:h-96
+  w-48 h-48
+  sm:w-56 sm:h-56
+  md:w-72 md:h-72
+  lg:w-80 lg:h-80
+  xl:w-96 xl:h-96
   rounded-full
   overflow-hidden
   border-2
   border-blue-500/40
   shadow-2xl
   shadow-blue-500/20
+  mx-auto
 ">
   <Image
     src="/images/profil.jpg"

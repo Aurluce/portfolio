@@ -6,12 +6,12 @@ import { testimonials } from '@/app/lib/data/testimonials';
 
 export const Testimonials = () => {
   return (
-    <section className="py-20 px-6 bg-gray-900/20">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 bg-gray-900/20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 md:mb-16">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold">Testimonials</h2>
-            <p className="text-gray-400 mt-4">Ce que disent ceux qui m'ont fait confiance</p>
+            <h2 className="text-4xl md:text-5xl font-bold">Témoignages</h2>
+            <p className="text-gray-400 mt-4 text-base md:text-lg">Ce que disent mes collaborateurs et clients</p>
           </ScrollReveal>
         </div>
 
@@ -19,7 +19,7 @@ export const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <ScrollReveal key={testimonial.id} delay={index * 0.15}>
               <Card className="bg-gray-900/50 border-gray-800 hover:border-primary/30 transition-all duration-300 h-full flex flex-col">
-                <CardContent className="p-6 flex-1 flex flex-col">
+                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
                       <span className="text-xl font-bold text-primary">

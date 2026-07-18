@@ -77,18 +77,18 @@ export const Contact = () => {
   };
 
   return (
-    <section className="py-20 px-6 bg-gray-900/30">
+    <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6 bg-gray-900/30">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 md:mb-16">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold">Let's Build Together</h2>
-            <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-              Vous avez un projet en tête ? Parlons-en. Je suis toujours ouvert à de nouvelles collaborations.
+            <h2 className="text-4xl md:text-5xl font-bold">Travaillons Ensemble</h2>
+            <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-base md:text-lg">
+              Vous avez un projet ambitieux ? Discutons de vos objectifs et construisons ensemble des solutions innovantes qui génèrent un impact réel.
             </p>
           </ScrollReveal>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Contact Info */}
           <div className="lg:col-span-1 space-y-4">
             {contactInfo.map((item, index) => (
@@ -117,21 +117,21 @@ export const Contact = () => {
           <div className="lg:col-span-2">
             <ScrollReveal>
               <Card className="bg-gray-900/50 border-gray-800">
-                <CardContent className="p-8">
-                  {/* Message de succès */}
-                  {isSuccess && (
-                    <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 flex items-center gap-3">
-                      <CheckCircle className="w-5 h-5" />
-                      <span>✅ Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.</span>
-                    </div>
-                  )}
+                <CardContent className="p-4 sm:p-6 md:p-8">
+                   {/* Message de succès */}
+                   {isSuccess && (
+                     <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 flex items-center gap-3">
+                       <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                       <span className="text-sm md:text-base">Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.</span>
+                     </div>
+                   )}
 
-                  {/* Message d'erreur */}
-                  {error && (
-                    <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400">
-                      ❌ {error}
-                    </div>
-                  )}
+                   {/* Message d'erreur */}
+                   {error && (
+                     <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 flex items-center gap-3">
+                       <span className="text-sm md:text-base">❌ {error}</span>
+                     </div>
+                   )}
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

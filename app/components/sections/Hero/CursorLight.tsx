@@ -8,6 +8,12 @@ export const CursorLight = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    // Désactiver sur les appareils tactiles (mobile, tablette)
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouchDevice) {
+      return;
+    }
+
     const updatePosition = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
       setIsVisible(true);
@@ -22,7 +28,7 @@ export const CursorLight = () => {
 
   return (
     <motion.div
-      className="fixed pointer-events-none -z-10"
+      className="fixed pointer-events-none -z-10 hidden md:block"
       style={{
         width: 600,
         height: 600,

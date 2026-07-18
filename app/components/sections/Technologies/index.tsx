@@ -27,10 +27,10 @@ export const Technologies = () => {
         <ScrollReveal>
           <div className="text-center mb-4 sm:mb-6">
             <p className="text-xs sm:text-sm text-gray-500 uppercase tracking-wider font-medium">
-              Trusted Technologies
+              Technologies Maîtrisées
             </p>
             <p className="text-xs sm:text-sm text-gray-400 mt-1">
-              Tools and frameworks I work with daily
+              Outils et frameworks utilisés au quotidien
             </p>
           </div>
         </ScrollReveal>

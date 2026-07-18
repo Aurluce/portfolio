@@ -6,7 +6,7 @@ import { projects } from '@/app/lib/data/projects';
 
 export const Projects = () => {
   return (
-    <section className="py-20 px-6 bg-gray-900/20">
+    <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6 bg-gray-900/20">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <ScrollReveal>

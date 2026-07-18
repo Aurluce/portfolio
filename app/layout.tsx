@@ -5,19 +5,23 @@ import { Footer } from './components/layout/Footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Archile Feudjio | Software Engineer • AI • Full Stack',
-  description: 'Building intelligent software that solves real-world problems. Specialized in AI, Full Stack Development, and Cybersecurity.',
-  keywords: 'software engineer, artificial intelligence, full stack developer, cybersecurity, portfolio',
+  title: 'Aurluce Feudjio | Ingénieur Logiciel & DevOps - Portfolio',
+  description: 'Ingénieur logiciel spécialisé en développement full stack, intelligence artificielle et DevOps. Découvrez mes projets innovants et mon expertise technique.',
+  keywords: 'ingénieur logiciel, intelligence artificielle, IA, cybersécurité, développement full stack, portfolio, Aurluce Feudjio, développeur web, architecte cloud, DevOps',
+  authors: [{ name: 'Aurluce Feudjio' }],
+  creator: 'Aurluce Feudjio',
+  publisher: 'Aurluce Feudjio',
   openGraph: {
-    title: 'Archile Feudjio - Software Engineer',
-    description: 'Building intelligent software that solves real-world problems.',
+    title: 'Aurluce Feudjio | Ingénieur Logiciel & DevOps',
+    description: 'Ingénieur logiciel spécialisé en développement full stack, intelligence artificielle et DevOps. Des solutions innovantes pour des défis complexes.',
     url: 'https://aurluce.dev',
-    siteName: 'Aurluce Feudjio',
+    siteName: 'Aurluce Feudjio - Portfolio',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
+        alt: 'Aurluce Feudjio - Ingénieur Logiciel & DevOps | Portfolio',
       },
     ],
     locale: 'fr_FR',
@@ -25,9 +29,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Archile Feudjio - Software Engineer',
-    description: 'Building intelligent software that solves real-world problems.',
+    title: 'Aurluce Feudjio | Ingénieur Logiciel & DevOps',
+    description: 'Ingénieur logiciel spécialisé en développement full stack, intelligence artificielle et DevOps.',
     images: ['/images/og-image.jpg'],
+    creator: '@aurluce',
   },
   robots: {
     index: true,
@@ -39,6 +44,9 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
+  },
+  alternates: {
+    canonical: 'https://aurluce.dev',
   },
 };
 
@@ -56,5 +64,5 @@ export default function RootLayout({
         <Footer />
       </body>
     </html>
-  );
+  );    
 }

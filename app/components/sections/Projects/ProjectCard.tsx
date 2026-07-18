@@ -19,36 +19,38 @@ export const ProjectCard = ({ project }: { project: Project }) => {
         </div>
 
         <div className="p-4 sm:p-5 md:p-6 space-y-2 sm:space-y-3 md:space-y-4">
-          <div className="flex items-start justify-between">
+          <div className="flex items-start justify-between gap-2">
             <div className="flex-1 min-w-0">
-              <h3 className="text-base sm:text-lg md:text-xl font-semibold text-white group-hover:text-blue-500 transition-colors truncate">
+              <h3 className="text-base sm:text-lg md:text-xl font-semibold text-white group-hover:text-blue-500 transition-colors line-clamp-2">
                 {project.title}
               </h3>
-              <p className="text-xs sm:text-sm text-gray-400 mt-1 line-clamp-1">
+              <p className="text-xs sm:text-sm text-blue-400 mt-1.5 font-medium">
                 {project.category}
               </p>
             </div>
-            <span className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 ml-2">
-              →
+            <span className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-1">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm text-gray-300 line-clamp-2">
+          <p className="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3">
             {project.shortDescription}
           </p>
 
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-            {project.technologies.slice(0, 3).map((tech) => (
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-2">
+            {project.technologies.slice(0, 4).map((tech) => (
               <span
                 key={tech}
-                className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-gray-800 rounded text-[9px] sm:text-xs text-gray-300"
+                className="px-2 py-1 bg-blue-500/10 border border-blue-500/20 rounded text-[10px] sm:text-xs text-blue-300 hover:bg-blue-500/20 transition-colors"
               >
                 {tech}
               </span>
             ))}
-            {project.technologies.length > 3 && (
-              <span className="px-1.5 sm:px-2 py-0.5 sm:py-1 text-[9px] sm:text-xs text-gray-500">
-                +{project.technologies.length - 3}
+            {project.technologies.length > 4 && (
+              <span className="px-2 py-1 text-[10px] sm:text-xs text-gray-400">
+                +{project.technologies.length - 4}
               </span>
             )}
           </div>

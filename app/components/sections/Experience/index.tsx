@@ -7,12 +7,12 @@ import { experiences } from '@/app/lib/data/experience';
 
 export const Experience = () => {
   return (
-    <section className="py-20 px-6 bg-gray-900/20">
+    <section id="experience" className="py-16 sm:py-20 px-4 sm:px-6 bg-gray-900/20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 md:mb-16">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold">Experience</h2>
-            <p className="text-gray-400 mt-4">Mon parcours professionnel</p>
+            <h2 className="text-4xl md:text-5xl font-bold">Expérience Professionnelle</h2>
+            <p className="text-gray-400 mt-4 text-base md:text-lg">Mon parcours et mes réalisations</p>
           </ScrollReveal>
         </div>
 
@@ -34,7 +34,7 @@ export const Experience = () => {
                   index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'
                 }`}>
                   <Card className="bg-gray-900/50 border-gray-800 hover:border-primary/30 transition-all duration-300">
-                    <CardContent className="p-6 space-y-4">
+                    <CardContent className="p-4 sm:p-5 md:p-6 space-y-3 sm:space-y-4">
                       <div className="flex items-start justify-between">
                         <div>
                           <h3 className="text-xl font-semibold text-white">
@@ -47,13 +47,13 @@ export const Experience = () => {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap gap-4 text-sm text-gray-400">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
+                      <div className="flex flex-wrap gap-3 md:gap-4 text-xs sm:text-sm text-gray-400">
+                        <span className="flex items-center gap-1.5 px-2.5 py-1 bg-gray-800/50 rounded-lg">
+                          <Calendar className="w-3.5 h-3.5 text-blue-400" />
                           {exp.period}
                         </span>
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-4 h-4" />
+                        <span className="flex items-center gap-1.5 px-2.5 py-1 bg-gray-800/50 rounded-lg">
+                          <MapPin className="w-3.5 h-3.5 text-blue-400" />
                           {exp.location}
                         </span>
                       </div>
@@ -66,17 +66,19 @@ export const Experience = () => {
                         {exp.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="px-3 py-1 bg-gray-800 rounded-full text-xs text-gray-300"
+                            className="px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-lg text-xs text-blue-300 hover:bg-blue-500/20 transition-colors"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <ul className="space-y-1">
+                      <ul className="space-y-2.5">
                         {exp.achievements.map((achievement) => (
-                          <li key={achievement} className="text-sm text-gray-400 flex items-start gap-2">
-                            <span className="text-primary mt-1">▸</span>
+                          <li key={achievement} className="text-sm text-gray-300 flex items-start gap-2.5 leading-relaxed">
+                            <svg className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                            </svg>
                             {achievement}
                           </li>
                         ))}
