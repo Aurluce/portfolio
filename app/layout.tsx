@@ -97,6 +97,10 @@ export const metadata: Metadata = {
   creator: 'Aurluce Feudjio',
   publisher: 'Aurluce Feudjio',
 
+  verification: {
+    google: '7vOBM49x9ipjxdB1wCieaA-ncGKZYuXNPLMd3AgHBPs',
+  },
+
   alternates: {
     canonical: '/',
   },
