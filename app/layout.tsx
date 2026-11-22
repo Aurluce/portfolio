@@ -5,7 +5,55 @@ import { Navigation } from './components/layout/Navigation';
 import { Footer } from './components/layout/Footer';
 import './globals.css';
 
+
 const siteUrl = 'https://aurluce.vercel.app';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Aurluce Feudjio',
+      url: siteUrl,
+      image: `${siteUrl}/images/profil.jpg`,
+      jobTitle: 'Software Developer',
+      description:
+        'Développeur logiciel spécialisé en développement Full-Stack, Python, Django, React, Next.js et intelligence artificielle.',
+      knowsAbout: [
+        'Software Engineering',
+        'Full-Stack Development',
+        'Python',
+        'Django',
+        'Django REST Framework',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'Artificial Intelligence',
+        'Machine Learning',
+        'Cybersecurity',
+        'Software Architecture',
+      ],
+      sameAs: [
+        'https://www.linkedin.com/in/aurluce-feudjiob41575274',
+        'https://github.com/Aurluce',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Aurluce Feudjio',
+      description:
+        'Portfolio professionnel d’Aurluce Feudjio, développeur logiciel.',
+      inLanguage: 'fr',
+      publisher: {
+        '@id': `${siteUrl}/#person`,
+      },
+    },
+  ],
+};
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -91,6 +139,15 @@ export default function RootLayout({
   return (
     <html lang="fr" className="dark">
       <body className={`${GeistSans.className} bg-gray-950 text-white antialiased`}>
+
+
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+  }}
+/>
+
         <Navigation />
         <main>{children}</main>
         <Footer />
