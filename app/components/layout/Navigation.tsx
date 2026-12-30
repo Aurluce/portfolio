@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Mail, Code, GitBranch } from 'lucide-react';
 
@@ -56,9 +57,13 @@ export const Navigation = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-14 sm:h-16">
             <Link href="/" className="flex items-center gap-2 z-50">
-              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-                AF
-              </span>
+              <Image
+                src="/images/profil.jpg"
+                alt="Aurluce Feudjio"
+                width={36}
+                height={36}
+                className="h-8 w-8 rounded-full object-cover object-top ring-2 ring-blue-500/40 sm:h-9 sm:w-9"
+              />
               <span className="hidden sm:inline text-xs text-gray-500 font-light tracking-wider">
                 | Software Engineer
               </span>

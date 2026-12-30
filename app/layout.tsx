@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { Navigation } from './components/layout/Navigation';
 import { Footer } from './components/layout/Footer';
+import { VisitNotifier } from './components/layout/VisitNotifier';
 import './globals.css';
 
 
@@ -109,6 +110,7 @@ export const metadata: Metadata = {
     title: 'Aurluce Feudjio | Développeur Full-Stack & IA',
     description:
       'Portfolio professionnel d’Aurluce Feudjio : développement logiciel, Python, Django, React, Next.js et intelligence artificielle.',
+    images: ['/images/profil.jpg'],
     url: siteUrl,
     siteName: 'Aurluce Feudjio',
     locale: 'fr_FR',
@@ -120,6 +122,7 @@ export const metadata: Metadata = {
     title: 'Aurluce Feudjio | Développeur Full-Stack & IA',
     description:
       'Découvrez les projets et compétences d’Aurluce Feudjio en développement logiciel et intelligence artificielle.',
+    images: ['/images/profil.jpg'],
   },
 
   robots: {
@@ -153,6 +156,7 @@ export default function RootLayout({
 />
 
         <Navigation />
+        <VisitNotifier />
         <main>{children}</main>
         <Footer />
       </body>
