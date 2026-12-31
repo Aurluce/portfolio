@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowRight, Download, Link, Sparkles } from 'lucide-react';
 
 import { AnimatedBackground } from './AnimatedBackground';
@@ -258,31 +259,67 @@ export const Hero = () => {
               </Button>
             </Link>
 
-            {/* Bouton CV - avec téléchargement */}
-            <a
-              href="/CV Aurluce Feudjio.pdf"
-              download
-              className="inline-flex"
-            >
-              <Button
-                variant="dark"
-                className="
-                  flex
-                  items-center
-                  gap-2
-                  px-5
-                  sm:px-6
-                  py-2.5
-                  sm:py-3
-                  text-sm
-                  sm:text-base
-                  cursor-pointer
-                "
-              >
-                télécharger le CV
-                <Download size={16} className="sm:w-[18px] sm:h-[18px]" />
-              </Button>
-            </a>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
+                <Button
+                  variant="dark"
+                  className="
+                    flex
+                    items-center
+                    gap-2
+                    px-5
+                    sm:px-6
+                    py-2.5
+                    sm:py-3
+                    text-sm
+                    sm:text-base
+                    cursor-pointer
+                  "
+                >
+                  télécharger le CV
+                  <Download size={16} className="sm:w-[18px] sm:h-[18px]" />
+                </Button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
+                <Dialog.Content className="fixed left-1/2 top-1/2 z-[51] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-slate-950 p-6 text-white shadow-2xl">
+                  <Dialog.Title className="text-xl font-semibold">
+                    Choisir la version du CV
+                  </Dialog.Title>
+                  <Dialog.Description className="mt-2 text-sm text-slate-400">
+                    Sélectionnez la langue du document à télécharger.
+                  </Dialog.Description>
+                  <div className="mt-6 grid gap-3">
+                    <Dialog.Close asChild>
+                      <a
+                        href="/Aurluce_Feudjio_CV_ATS_FR.pdf"
+                        download
+                        className="rounded-xl border border-white/10 px-4 py-3 text-sm font-medium transition hover:border-primary hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        CV en français
+                      </a>
+                    </Dialog.Close>
+                    <Dialog.Close asChild>
+                      <a
+                        href="/Aurluce_Feudjio_CV_ATS.pdf"
+                        download
+                        className="rounded-xl border border-white/10 px-4 py-3 text-sm font-medium transition hover:border-primary hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        CV en anglais
+                      </a>
+                    </Dialog.Close>
+                  </div>
+                  <Dialog.Close asChild>
+                    <button
+                      type="button"
+                      className="mt-5 w-full rounded-xl px-4 py-2 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      Annuler
+                    </button>
+                  </Dialog.Close>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
           </motion.div>
 
           {/* Statistiques */}
