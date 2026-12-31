@@ -20,15 +20,15 @@ export const Testimonials = () => {
             <ScrollReveal key={testimonial.id} delay={index * 0.15}>
               <Card className="bg-gray-900/50 border-gray-800 hover:border-primary/30 transition-all duration-300 h-full flex flex-col">
                 <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                  <div className="flex min-w-0 items-center gap-4 mb-4">
+                    <div className="w-12 h-12 flex-shrink-0 rounded-full bg-primary/20 flex items-center justify-center">
                       <span className="text-xl font-bold text-primary">
                         {testimonial.name.charAt(0)}
                       </span>
                     </div>
-                    <div>
-                      <h4 className="font-semibold text-white">{testimonial.name}</h4>
-                      <p className="text-sm text-gray-400">
+                    <div className="min-w-0">
+                      <h4 className="break-words font-semibold text-white">{testimonial.name}</h4>
+                      <p className="break-words text-sm text-gray-400">
                         {testimonial.role} • {testimonial.company}
                       </p>
                     </div>

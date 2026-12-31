@@ -97,14 +97,14 @@ export const Contact = () => {
                   href={item.href}
                   target={item.label === 'GitHub' || item.label === 'LinkedIn' || item.label === 'WhatsApp' ? '_blank' : undefined}
                   rel={item.label === 'GitHub' || item.label === 'LinkedIn' ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-4 p-4 rounded-xl bg-gray-900/50 border border-gray-800 hover:border-primary/30 transition-all duration-300 group"
+                  className="flex min-w-0 items-center gap-4 p-4 rounded-xl bg-gray-900/50 border border-gray-800 hover:border-primary/30 transition-all duration-300 group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <div className="w-10 h-10 flex-shrink-0 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <item.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs text-gray-500">{item.label}</p>
-                    <p className="text-sm text-gray-300 group-hover:text-white transition-colors">
+                    <p className="break-words text-sm text-gray-300 group-hover:text-white transition-colors">
                       {item.value}
                     </p>
                   </div>

@@ -1,10 +1,10 @@
 
 import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
-import { Navigation } from './components/layout/Navigation';
-import { Footer } from './components/layout/Footer';
-import { VisitNotifier } from './components/layout/VisitNotifier';
-import './globals.css';
+import { Navigation } from '../components/layout/Navigation';
+import { Footer } from '../components/layout/Footer';
+import { VisitNotifier } from '../components/layout/VisitNotifier';
+import '../globals.css';
 
 
 const siteUrl = 'https://aurluce.vercel.app';

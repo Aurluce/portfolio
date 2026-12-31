@@ -61,7 +61,7 @@ export const Timeline = () => {
                   delay={index * 0.1}
                   direction={isLeft ? 'left' : 'right'}
                 >
-                  <div className="relative flex items-start gap-8">
+                  <div className="relative flex items-start gap-0 md:gap-8">
                     {/* Point sur la timeline */}
                     <div className="absolute left-8 md:left-1/2 -translate-x-1/2 z-10">
                       <div className={`w-12 h-12 ${colorClass} rounded-full flex items-center justify-center border-4 border-gray-950 shadow-lg`}>

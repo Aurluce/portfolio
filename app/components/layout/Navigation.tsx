@@ -3,10 +3,11 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Mail, Code, GitBranch } from 'lucide-react';
 
-const navItems = [
+const frenchNavItems = [
   { label: 'Accueil', href: '/' },
   { label: 'Projets', href: '/projects' },
   { label: 'AI Playground', href: '/ai-playground' },
@@ -14,9 +15,23 @@ const navItems = [
   { label: 'Contact', href: '/contact' },
 ];
 
+const englishNavItems = [
+  { label: 'Home', href: '/en' },
+  { label: 'Projects', href: '/en/projects' },
+  { label: 'AI Playground', href: '/en/ai-playground' },
+  { label: 'Journal', href: '/en/blog' },
+  { label: 'Contact', href: '/en/contact' },
+];
+
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname() || '/';
+  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
+  const navItems = isEnglish ? englishNavItems : frenchNavItems;
+  const languageHref = isEnglish
+    ? pathname.replace(/^\/en(?=\/|$)/, '') || '/'
+    : `/en${pathname === '/' ? '' : pathname}`;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,7 +71,7 @@ export const Navigation = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-14 sm:h-16">
-            <Link href="/" className="flex items-center gap-2 z-50">
+            <Link href={isEnglish ? '/en' : '/'} className="flex items-center gap-2 z-50">
               <Image
                 src="/images/profil.jpg"
                 alt="Aurluce Feudjio"
@@ -82,10 +97,19 @@ export const Navigation = () => {
               ))}
             </div>
 
+            <Link
+              href={languageHref}
+              hrefLang={isEnglish ? 'fr' : 'en'}
+              aria-label={isEnglish ? 'Passer en français' : 'Switch to English'}
+              className="hidden md:inline-flex rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold tracking-wider text-gray-300 transition hover:border-blue-400/40 hover:text-white"
+            >
+              {isEnglish ? 'FR' : 'EN'}
+            </Link>
+
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="md:hidden relative z-50 w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-800/50 transition-colors"
-              aria-label="Toggle menu"
+              aria-label={isEnglish ? 'Toggle menu' : 'Ouvrir le menu'}
             >
               <AnimatePresence mode="wait">
                 {isOpen ? (
@@ -165,9 +189,19 @@ export const Navigation = () => {
                   ))}
                 </div>
 
+                <Link
+                  href={languageHref}
+                  hrefLang={isEnglish ? 'fr' : 'en'}
+                  onClick={() => setIsOpen(false)}
+                  className="mt-4 flex items-center justify-between rounded-xl border border-gray-800 px-4 py-3 text-gray-300 transition hover:border-blue-500/40 hover:text-white"
+                >
+                  <span>{isEnglish ? 'Français' : 'English'}</span>
+                  <span className="text-xs tracking-wider">{isEnglish ? 'FR' : 'EN'}</span>
+                </Link>
+
                 <div className="mt-8 pt-8 border-t border-gray-800">
                   <p className="text-xs text-gray-500 uppercase tracking-wider mb-4">
-                    Connectez-vous
+                    {isEnglish ? 'Connect' : 'Connectez-vous'}
                   </p>
                   <div className="flex gap-4">
                     {[
@@ -192,11 +226,17 @@ export const Navigation = () => {
                 </div>
 
                 <div className="mt-6 p-4 rounded-xl bg-gray-800/30 border border-gray-800">
-                  <p className="text-xs text-gray-500 mb-1">Disponible pour</p>
-                  <p className="text-sm font-medium text-white">Freelance & Collaboration</p>
+                  <p className="text-xs text-gray-500 mb-1">
+                    {isEnglish ? 'Available for' : 'Disponible pour'}
+                  </p>
+                  <p className="text-sm font-medium text-white">
+                    {isEnglish ? 'Freelance & collaboration' : 'Freelance & collaboration'}
+                  </p>
                   <div className="flex items-center gap-2 mt-2">
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-xs text-gray-400">Disponible</span>
+                    <span className="text-xs text-gray-400">
+                      {isEnglish ? 'Available' : 'Disponible'}
+                    </span>
                   </div>
                 </div>
               </div>

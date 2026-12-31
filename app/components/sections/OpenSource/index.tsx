@@ -47,9 +47,9 @@ export const OpenSource = () => {
             <ScrollReveal key={repo.name} delay={0.3 + index * 0.1}>
               <Card className="bg-gray-900/30 border-gray-800 hover:border-primary/30 transition-all duration-300">
                 <CardContent className="p-4 sm:p-5 md:p-6 space-y-2 sm:space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Code className="w-5 h-5 text-gray-400" />
-                    <h3 className="font-semibold text-white">{repo.name}</h3>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Code className="w-5 h-5 flex-shrink-0 text-gray-400" />
+                    <h3 className="min-w-0 break-words font-semibold text-white">{repo.name}</h3>
                   </div>
                   <p className="text-sm text-gray-400">{repo.description}</p>
                   <div className="flex gap-4 text-sm text-gray-500">
